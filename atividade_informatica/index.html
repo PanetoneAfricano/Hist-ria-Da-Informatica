@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História da Informática: Linha do Tempo e Pionerismo</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-pink: #ec4899;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, #1e1b4b, #0f172a);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 25px;
+            font-size: 1.1rem;
+        }
+
+        /* Controles e Filtros */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--accent-blue);
+            color: #0f172a;
+            border-color: var(--accent-blue);
+        }
+
+        .filter-btn[data-filter="mulher"].active {
+            background-color: var(--accent-pink);
+            border-color: var(--accent-pink);
+            color: #fff;
+        }
+
+        /* Grid de Cartões */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background-color: #000;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .tag.mulher { background-color: var(--accent-pink); color: #fff; }
+        .tag.homem { background-color: var(--accent-blue); color: #0f172a; }
+        .tag.marco { background-color: var(--accent-purple); color: #fff; }
+
+        .card-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-era {
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .card-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .card-description {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            flex-grow: 1;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 40px 20px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .grid-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>A História da Evolução da Informática</h1>
+        <p>Das engrenagens mecânicas à Inteligência Artificial: conheça as mulheres e os homens que moldaram a era digital.</p>
+        
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-box" placeholder="Pesquisar por nome, ano ou contribuição...">
+            <div style="width: 100%; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="mulher">Pioneiras (Mulheres)</button>
+                <button class="filter-btn" data-filter="homem">Pioneiros (Homens)</button>
+                <button class="filter-btn" data-filter="marco">Marcos Históricos</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="grid-container" id="cardsGrid">
+        <!-- Os cartões serão renderizados dinamicamente via JavaScript -->
+    </main>
+
+    <footer>
+        <p>Projeto Educativo sobre a História da Informática &copy; 2026</p>
+    </footer>
+
+    <script>
+        // Dados Históricos (Pioneiros, Pioneras e Marcos da Computação)
+        const timelineData = [
+            {
+                nome: "Ada Lovelace",
+                periodo: "1815 – 1852",
+                tipo: "mulher",
+                era: "Era Mecânica",
+                titulo: "A Primeira Programadora da História",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Ada_Lovelace_portrait.jpg",
+                descricao: "Matemática britânica que escreveu o primeiro algoritmo a ser processado por uma máquina (a Máquina Analítica de Babbage), tornando-se a primeira pessoa a programar na história."
+            },
+            {
+                nome: "Charles Babbage",
+                periodo: "1791 – 1871",
+                tipo: "homem",
+                era: "Era Mecânica",
+                titulo: "Pai do Computador Mecânico",
+                imagem: "Charles Babbage.jpeg",
+                descricao: "Projetou a 'Máquina Diferencial' e a 'Máquina Analítica', consideradas os primeiros conceitos teóricos de um computador mecânico programável e de uso geral."
+            },
+            {
+                nome: "Alan Turing",
+                periodo: "1912 – 1954",
+                tipo: "homem",
+                era: "Era Teórica e Eletromecânica",
+                titulo: "Pai da Ciência da Computação Teórica",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/a/a1/Alan_Turing_Aged_16.jpg",
+                descricao: "Formalizou os conceitos de algoritmo com a 'Máquina de Turing' e desempenhou papel crucial na Segunda Guerra Mundial ao decifrar a máquina Enigma nazista com o projeto Bombe."
+            },
+            {
+                nome: "Joan Clarke",
+                periodo: "1917 – 1996",
+                tipo: "mulher",
+                era: "Era Eletromecânica",
+                titulo: "Criptanalista de Bletchley Park",
+                imagem: "Joan Clarke.jpeg",
+                descricao: "Criptanalista e matemática britânica que trabalhou ao lado de Alan Turing no projeto Banburismus, essencial para quebrar as mensagens criptografadas da Marinha Alemã."
+            },
+            {
+                nome: "Grace Hopper",
+                periodo: "1906 – 1992",
+                tipo: "mulher",
+                era: "Primeira Geração (Válvulas)",
+                titulo: "Criadora do Compilador e Linguagem COBOL",
+                imagem: "Grace Hopper.jpeg",
+                descricao: "Almirante da marinha americana que desenvolveu o primeiro compilador da história e popularizou o termo 'bug'. Foi fundamental para a criação da linguagem de programação COBOL."
+            },
+            {
+                nome: "ENIAC e as Programadoras",
+                periodo: "1945",
+                tipo: "marco",
+                era: "Primeira Geração (Válvulas)",
+                titulo: "O Primeiro Computador Eletrônico",
+                imagem: "enaic.jpeg",
+                descricao: "O ENIAC foi o primeiro computador eletrônico digital de grande escala. Seu funcionamento dependia diretamente do trabalho de 6 mulheres programadoras (como Betty Snyder e Kay McNulty)."
+            },
+            {
+                nome: "John von Neumann",
+                periodo: "1903 – 1957",
+                tipo: "homem",
+                era: "Primeira Geração",
+                titulo: "Arquitetura Von Neumann",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/d/d6/JohnvonNeumann-LosAlamos.jpg",
+                descricao: "Matemático que propos a 'Arquitetura Von Neumann', estrutura base até hoje utilizada na construção dos computadores (Unidade de Processamento, Memória e E/S)."
+            },
+            {
+                nome: "Hedy Lamarr",
+                periodo: "1914 – 2000",
+                tipo: "mulher",
+                era: "Tecnologia de Transmissão",
+                titulo: "Co-inventora do Wi-Fi e Bluetooth",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/8/83/Hedy_Lamarr_Publicity_Photo_for_The_Heavenly_Body_1944.jpg",
+                descricao: "Atriz de Hollywood e inventora que patenteou uma tecnologia de salto de frequência em rádio durante a 2ª Guerra, servindo de fundação essencial para o Wi-Fi, GPS e Bluetooth modernos."
+            },
+            {
+                nome: "Margaret Hamilton",
+                periodo: "1936 – Presente",
+                tipo: "mulher",
+                era: "Segunda e Terceira Geração",
+                titulo: "Diretora de Software da Missão Apollo 11",
+                imagem: "Margaret Hamilton.jpeg",
+                descricao: "Cientista da computação que chefiou a divisão de software do MIT para o programa Apollo da NASA. Criou os conceitos fundamentais da Engenharia de Software moderna."
+            },
+            {
+                nome: "Dennis Ritchie",
+                periodo: "1941 – 2011",
+                tipo: "homem",
+                era: "Terceira Geração (Circuitos Integrados)",
+                titulo: "Criador da Linguagem C e do Unix",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/2/23/Dennis_Ritchie_2011.jpg",
+                descricao: "Cientista de computação que criou a linguagem de programação C e co-desenvolveu o sistema operacional Unix, pilares de quase todos os sistemas operacionais e linguagens modernas."
+            },
+            {
+                nome: "Tim Berners-Lee",
+                periodo: "1955 – Presente",
+                tipo: "homem",
+                era: "Quarta Geração e Redes",
+                titulo: "Criador da World Wide Web (WWW)",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Sir_Tim_Berners-Lee_%28cropped%29.jpg",
+                descricao: "Físico e cientista da computação britânico que inventou a World Wide Web em 1989, criando os protocolos HTTP, o padrão HTML e o conceito de URLs."
+            },
+            {
+                nome: "A Era dos Computadores Pessoais",
+                periodo: "Década de 1970 - 1980",
+                tipo: "marco",
+                era: "Quarta Geração (Microprocessadores)",
+                titulo: "A Computação Chega às Casas",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/a/a8/Bill_Gates_2017_%28cropped%29.jpg",
+                descricao: "Liderada por figuras como Steve Jobs, Steve Wozniak (Apple) e Bill Gates (Microsoft), a computação deixou de pertencer apenas a grandes empresas e governos, tornando-se acessível ao público geral."
+            }
+        ];
+
+        // Elementos do DOM
+        const grid = document.getElementById('cardsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        let activeFilter = 'todos';
+
+        // Função para Renderizar os Cards
+        function renderCards(data) {
+            grid.innerHTML = '';
+
+            if (data.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); font-size: 1.2rem; margin-top: 40px;">Nenhum personagem ou marco encontrado com esses termos.</p>';
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'card';
+
+                const tagText = item.tipo === 'mulher' ? 'Pioneira' : item.tipo === 'homem' ? 'Pioneiro' : 'Marco Histórico';
+
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${item.imagem}" alt="Foto de ${item.nome}" loading="lazy" onError="this.src='https://via.placeholder.com/300x260?text=Sem+Imagem'">
+                        <span class="tag ${item.tipo}">${tagText}</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-era">${item.era} • ${item.periodo}</div>
+                        <h2 class="card-title">${item.nome}</h2>
+                        <div class="card-subtitle">${item.titulo}</div>
+                        <p class="card-description">${item.descricao}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Função de Filtragem e Busca
+        function filterAndSearch() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+
+            const filteredData = timelineData.filter(item => {
+                const matchesFilter = activeFilter === 'todos' || item.tipo === activeFilter;
+                
+                const matchesSearch = 
+                    item.nome.toLowerCase().includes(searchTerm) ||
+                    item.titulo.toLowerCase().includes(searchTerm) ||
+                    item.era.toLowerCase().includes(searchTerm) ||
+                    item.descricao.toLowerCase().includes(searchTerm) ||
+                    item.periodo.toLowerCase().includes(searchTerm);
+
+                return matchesFilter && matchesSearch;
+            });
+
+            renderCards(filteredData);
+        }
+
+        // Event Listeners para os botões de filtro
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.getAttribute('data-filter');
+                filterAndSearch();
+            });
+        });
+
+        // Event Listener para a barra de pesquisa
+        searchInput.addEventListener('input', filterAndSearch);
+
+        // Renderização Inicial
+        renderCards(timelineData);
+    </script>
+</body>
+</html>
